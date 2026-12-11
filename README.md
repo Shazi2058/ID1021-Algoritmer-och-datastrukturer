@@ -85,8 +85,6 @@ ID1021-Algoritmer-och-datastrukturer
     ├── Assignment 9/    Graphs: a train map
     ├── Assignment D/    Queues using an array
     ├── Assignment C/    Breadth-first search on a tree
-    ├── Assignment B/    Heaps & priority queues
-    ├── Assignment A/    Dijkstra's algorithm
     └── Test_Main/       Scratch space for experiments
 ```
 
@@ -110,15 +108,12 @@ Each folder holds the C source, any input data, and a **`Report/`** with the wri
 
 ---
 
-## 🏆 Higher-Grade Assignments (D · C · B · A)
+## 🏆 Higher-Grade Assignments (D · C)
 
 | Grade | Topic | What was built | Key takeaway | Report |
 |:-:|---|---|---|:-:|
 | **D** | **Array-based queue** | Circular buffer with **wrap-around** and automatic **doubling** when full | `enqueue`/`dequeue` are **O(1)** apart from the occasional **O(n)** resize | [📄](Assignments/Assignment%20D%20/Report/Queues_using_Array.pdf) |
 | **C** | **Breadth-first search** | Level-order BFS on a binary tree using a queue, plus a **lazy sequence** (`next()`) that yields one node at a time | A queue turns a tree into a level-by-level stream | [📄](Assignments/Assignment%20C/Report/Breadth_First_Search__on_a_tree.pdf) |
-| **B** | **Heaps & priority queues** | Priority queue as an unsorted list, a sorted list, a **linked heap**, and an **array heap** | Heaps give **O(log n)** for both `add` and `remove`; the array heap is **6–14× faster** at `add` and **2–4× faster** at `remove` than the linked heap | [📄](Assignments/Assignment%20B/A_heap_or_priority_queue.pdf) |
-| **A** | **Dijkstra's algorithm** | Shortest paths over a hash-table graph, driven by the array heap | On the Swedish map Malmö → Kiruna is about **44,000× faster** than the old search; on a 139-city European map Dijkstra answers in **~2.4 µs** while the old search was still running after 20 s | [📄](Assignments/Assignment%20A/Dijkstra_to_our_rescue_in_C.pdf) |
-
 ---
 
 ## 🌟 Highlights
@@ -159,7 +154,7 @@ clang -O2 Binary_Search.c -o Binary_Search
 ./Binary_Search
 ```
 
-Assignments 1–6, 8, 9, B and D are built the same way: one `.c` file per program.
+Assignments 1–6, 8, 9 and D are built the same way: one `.c` file per program.
 
 ### Assignments with headers
 
@@ -171,19 +166,6 @@ cd "../Assignment C"
 clang -O2 Breadth_First_Search.c -o bfs && ./bfs   # uses Breadth_First_Search.h
 ```
 
-### Dijkstra (multi-file)
-
-```bash
-cd "Assignments/Assignment A"
-clang -O2 dijkstra.c graph.c pq.c -o dijkstra
-
-./dijkstra europe.csv          # fast: Dijkstra only
-./dijkstra europe.csv old      # also run the old exhaustive search (slow!)
-./dijkstra MAP.csv old         # the 52-city Swedish map
-```
-
-> ⚠️ The `old` search on `europe.csv` can run for a very long time, which is exactly the point of the assignment.
-
 ---
 
 ## 🧰 Tech Stack
@@ -192,7 +174,7 @@ clang -O2 dijkstra.c graph.c pq.c -o dijkstra
 |---|---|
 | **Language** | C (standard library only) |
 | **Timing** | `clock_gettime(CLOCK_MONOTONIC)`, nanosecond resolution |
-| **Data** | `zip_codes.csv` (9,675 Swedish zip codes) · `MAP.csv` (Swedish rail map) · `europe.csv` (139 cities, 205 routes) |
+| **Data** | `zip_codes.csv` (9,675 Swedish zip codes) · `MAP.csv` (Swedish rail map) |
 | **Concepts** | Big-O analysis · amortised cost · pointers & manual memory management · recursion vs. explicit stacks · hashing · graph search |
 
 ---
