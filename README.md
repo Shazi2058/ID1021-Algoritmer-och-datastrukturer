@@ -62,9 +62,6 @@ flowchart TD
     A6 --> D[D · Array queue]
     A6 --> C[C · Breadth-first search]
     A7 --> C
-    A9 --> A[A · Dijkstra]
-    A --> B[B · Heaps & priority queues]
-    B -.powers.-> A
 ```
 
 ---
