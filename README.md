@@ -128,9 +128,6 @@ flowchart LR
 
 The `done` array records the first, and therefore shortest, arrival at each city, so nothing is ever explored twice. The result is **O(n log n)** on a sparse map instead of exponential time.
 
-### 🔢 The power of the heap
-Assignment B implements the *same* priority-queue interface four different ways and measures them head to head. It is a hands-on demonstration that **the choice of data structure changes the complexity class**, and that even at equal Big-O, avoiding `malloc`/`free` (the array heap) gives a large constant-factor win.
-
 ### 🧮 Hashing, tuned empirically
 In Assignment 8 the hash modulus was chosen by **measuring collisions** across thousands of candidate values. The experiment disproved the intuition that *larger is better*: **prime moduli** collided far less, and **17389** was selected.
 
