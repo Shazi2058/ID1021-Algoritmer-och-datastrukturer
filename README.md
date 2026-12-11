@@ -115,19 +115,6 @@ Each folder holds the C source, any input data, and a **`Report/`** with the wri
 
 ## 🌟 Highlights
 
-### 🚆 From brute force to Dijkstra
-Assignment 9's search tried path after path and had no memory of where it had been. Assignment A fixes this by combining **three earlier assignments** into one system:
-
-```mermaid
-flowchart LR
-    H[Assignment 8<br/>hash table<br/>city lookup] --> D
-    G[Assignment 9<br/>graph of cities<br/>and connections] --> D
-    P[Assignment B<br/>array heap<br/>priority queue] --> D
-    D{{Dijkstra}} --> R[Shortest route<br/>in microseconds]
-```
-
-The `done` array records the first, and therefore shortest, arrival at each city, so nothing is ever explored twice. The result is **O(n log n)** on a sparse map instead of exponential time.
-
 ### 🧮 Hashing, tuned empirically
 In Assignment 8 the hash modulus was chosen by **measuring collisions** across thousands of candidate values. The experiment disproved the intuition that *larger is better*: **prime moduli** collided far less, and **17389** was selected.
 
