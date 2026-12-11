@@ -41,7 +41,7 @@ flowchart LR
     D --> A
 ```
 
-**14 assignments · 14 written reports · no external libraries**: just C, `malloc`, and a lot of pointers.
+**11 assignments · 11 written reports · no external libraries**: just C, `malloc`, and a lot of pointers.
 
 ---
 
